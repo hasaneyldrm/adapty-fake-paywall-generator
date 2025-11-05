@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Adapty Fake Paywall Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">12:10</div>
+        <div class="status-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+            </svg>
+        </div>
+        <div class="status-right">
+            <span class="signal-icon">📶</span>
+            <span class="wifi-icon">📶</span>
+            <span class="battery">95</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1 class="header-title">Overview</h1>
+        <div class="header-icons">
+            <div class="icon-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+            </div>
+            <div class="icon-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="date-selector">
+        <button class="date-btn" data-period="thisweek">
+            <div class="date-btn-label">This week</div>
+            <div class="date-btn-range" id="thisweek-range"></div>
+        </button>
+        <button class="date-btn" data-period="week">
+            <div class="date-btn-label">Week</div>
+            <div class="date-btn-range" id="week-range"></div>
+        </button>
+        <button class="date-btn active" data-period="month">
+            <div class="date-btn-label">Month</div>
+            <div class="date-btn-range" id="month-range"></div>
+        </button>
+        <button class="date-btn" data-period="previous">
+            <div class="date-btn-label">Previous month</div>
+            <div class="date-btn-range" id="previous-range"></div>
+        </button>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="content">
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <span class="kpi-title">Revenue</span>
+                <div class="trend-indicator positive">
+                    <span class="trend-arrow">↑</span>
+                    <span class="trend-percent">81.6%</span>
+                    <span class="trend-icon">→</span>
+                </div>
+            </div>
+            <div class="kpi-value-container">
+                <div class="kpi-value-display positive" id="revenue-value" data-type="currency" data-value="$13.16">$13.16</div>
+                <input type="text" class="kpi-value-input positive" id="revenue-value-input" value="$13.16" data-type="currency" style="display: none;">
+            </div>
+            <div class="kpi-comparison-container">
+                <span>vs </span>
+                <div class="kpi-comparison-display" id="revenue-comparison" data-type="currency" data-value="$7.25">$7.25</div>
+                <input type="text" class="kpi-comparison-input" id="revenue-comparison-input" value="$7.25" data-type="currency" style="display: none;">
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <span class="kpi-title">Installs</span>
+                <div class="trend-indicator negative">
+                    <span class="trend-arrow">↓</span>
+                    <span class="trend-percent">28.6%</span>
+                    <span class="trend-icon">→</span>
+                </div>
+            </div>
+            <div class="kpi-value-container">
+                <div class="kpi-value-display negative" id="installs-value" data-type="number" data-value="75">75</div>
+                <input type="text" class="kpi-value-input negative" id="installs-value-input" value="75" data-type="number" style="display: none;">
+            </div>
+            <div class="kpi-comparison-container">
+                <span>vs </span>
+                <div class="kpi-comparison-display" id="installs-comparison" data-type="number" data-value="105">105</div>
+                <input type="text" class="kpi-comparison-input" id="installs-comparison-input" value="105" data-type="number" style="display: none;">
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <span class="kpi-title">Trials New</span>
+                <div class="trend-indicator neutral">
+                    <span class="trend-arrow">—</span>
+                    <span class="trend-icon">→</span>
+                </div>
+            </div>
+            <div class="kpi-value-container">
+                <div class="kpi-value-display neutral" id="trials-value" data-type="number" data-value="0">0</div>
+                <input type="text" class="kpi-value-input neutral" id="trials-value-input" value="0" data-type="number" style="display: none;">
+            </div>
+            <div class="kpi-comparison-container">
+                <span>vs </span>
+                <div class="kpi-comparison-display" id="trials-comparison" data-type="number" data-value="0">0</div>
+                <input type="text" class="kpi-comparison-input" id="trials-comparison-input" value="0" data-type="number" style="display: none;">
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <span class="kpi-title">Subscriptions New</span>
+                <div class="trend-indicator neutral">
+                    <span class="trend-arrow">—</span>
+                    <span class="trend-icon">→</span>
+                </div>
+            </div>
+            <div class="kpi-value-container">
+                <div class="kpi-value-display neutral" id="subscriptions-value" data-type="number" data-value="1">1</div>
+                <input type="text" class="kpi-value-input neutral" id="subscriptions-value-input" value="1" data-type="number" style="display: none;">
+            </div>
+            <div class="kpi-comparison-container">
+                <span>vs </span>
+                <div class="kpi-comparison-display" id="subscriptions-comparison" data-type="number" data-value="1">1</div>
+                <input type="text" class="kpi-comparison-input" id="subscriptions-comparison-input" value="1" data-type="number" style="display: none;">
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-header">
+                <span class="kpi-title">ARR</span>
+                <div class="trend-indicator negative">
+                    <span class="trend-arrow">↓</span>
+                    <span class="trend-percent">3.7%</span>
+                    <span class="trend-icon">→</span>
+                </div>
+            </div>
+            <div class="kpi-value-container">
+                <div class="kpi-value-display negative" id="arr-value" data-type="currency" data-value="$125.67">$125.67</div>
+                <input type="text" class="kpi-value-input negative" id="arr-value-input" value="$125.67" data-type="currency" style="display: none;">
+            </div>
+            <div class="kpi-comparison-container">
+                <span>vs </span>
+                <div class="kpi-comparison-display" id="arr-comparison" data-type="currency" data-value="$130.50">$130.50</div>
+                <input type="text" class="kpi-comparison-input" id="arr-comparison-input" value="$130.50" data-type="currency" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <script src="generator.js"></script>
+</body>
+</html>
+
